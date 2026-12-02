@@ -1,14 +1,11 @@
 import * as fs from "node:fs";
 
 const waypoints = "roygbv";
-const customSortOrder = "rvbgyo";
+const custSort = "rvbgyo";
 
 function getDist(start: string, end: string) {
-  const startInd = waypoints.indexOf(start);
-  const endInd = waypoints.indexOf(end);
-  let delta = endInd - startInd;
-  if (delta <= 0) delta += 6;
-  return delta;
+  let delta = waypoints.indexOf(end) - waypoints.indexOf(start);
+  return delta <= 0 ? (delta += 6) : delta;
 }
 
 function solve(path: string): number {
@@ -22,14 +19,11 @@ function solve(path: string): number {
 }
 
 function solve2(path: string): number {
-  // sort
-  const sortedPath = path
+  const rearranged = path
     .split("")
-    .sort((a, b) => customSortOrder.indexOf(a) - customSortOrder.indexOf(b))
+    .sort((a, b) => custSort.indexOf(a) - custSort.indexOf(b))
     .join("");
-
-  console.log(sortedPath);
-  return solve(sortedPath);
+  return solve(rearranged);
 }
 
 function test(res: number, expect: number) {
