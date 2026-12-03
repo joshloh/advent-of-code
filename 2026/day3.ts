@@ -13,14 +13,14 @@ type Square = {
 };
 
 function solve(map: string): number {
-  const lines = map.split("\n");
+  const row = map.split("\n");
   let countSquares = 0;
-  for (let y = 0; y < lines.length; y++) {
-    for (let x = 0; x < lines[y]!.length; x++) {
-      if (lines[y]![x] === "#") {
-        const minDim = Math.min(lines.length - y, lines[y]!.length - x);
-        for (let dim = 1; dim < minDim; dim++) {
-          if (isSquare({ x, y }, dim, lines)) countSquares += 1;
+  for (let y = 0; y < row.length; y++) {
+    for (let x = 0; x < row[y]!.length; x++) {
+      if (row[y]![x] === "#") {
+        const minLen = Math.min(row.length - y, row[y]!.length - x);
+        for (let len = 1; len < minLen; len++) {
+          if (isSquare({ x, y }, len, row)) countSquares += 1;
         }
       }
     }
@@ -29,11 +29,11 @@ function solve(map: string): number {
 }
 
 // checks, for a given dimension, if the starting point forms a square in cardinal directions
-function isSquare(start: Coord, dim: number, grid: string[]) {
+function isSquare(start: Coord, len: number, grid: string[]) {
   if (
-    grid[start.y]![start.x + dim] === "#" &&
-    grid[start.y + dim]![start.x] === "#" &&
-    grid[start.y + dim]![start.x + dim] === "#"
+    grid[start.y]![start.x + len] === "#" &&
+    grid[start.y + len]![start.x] === "#" &&
+    grid[start.y + len]![start.x + len] === "#"
   ) {
     return true;
   }
@@ -54,8 +54,9 @@ function isSquare(start: Coord, dim: number, grid: string[]) {
 // [0,0] [2,3] [-1,5] [-3,2]
 // [0,0] [1,4] [-3,5] [-4,1]
 
-// given a starting point and a dim, generate all possible rotations
-function generateRotations(start: Coord, dim: number): Square[] {
+// given a starting point and a side length, generate squares
+// only generates cardinal square if rotation
+function generateSquares(start: Coord, dim: number, rotate?: boolean): Square[] {
   const squares = [];
   for (let index = 0; index < dim; index++) {
     const square = {
@@ -65,6 +66,7 @@ function generateRotations(start: Coord, dim: number): Square[] {
       d: { x: start.x - index, y: start.y + dim - index },
     };
     squares.push(square);
+    if (!rotate) break;
   }
   return squares;
 }
@@ -91,7 +93,7 @@ function solve2(map: string): number {
       if (lines[y]![x] === "#") {
         const minDim = Math.min(lines.length, lines[y]!.length);
         for (let dim = 1; dim < minDim; dim++) {
-          const rotations = generateRotations({ x, y }, dim);
+          const rotations = generateSquares({ x, y }, dim);
           // console.log("rotos generates", rotations);
           for (const rotation of rotations) {
             if (hasTrees(rotation, lines)) countSquares += 1;
