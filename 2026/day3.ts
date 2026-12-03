@@ -22,8 +22,10 @@ function solve(map: string, part: 1 | 2): number {
         const minLen =
           part === 2
             ? Math.min(rows.length, rows[y]!.length)
-            : Math.min(rows.length - y, rows[y]!.length - x);
+            : // part 1 - square length is limited by bounds of map
+              Math.min(rows.length - y, rows[y]!.length - x);
         for (let len = 1; len < minLen; len++) {
+          // only generate rotations for part 2
           const squares = generateSquares({ x, y }, len, part === 2);
           for (const square of squares) {
             if (hasTrees(square, rows)) countSquares += 1;
@@ -67,6 +69,7 @@ function generateSquares(start: Coord, dim: number, rotate?: boolean): Square[] 
 }
 
 function hasTrees(sq: Square, grid: string[]) {
+  // i was lazy and didn't discard out of bounds squares during rotation generation. maybe later
   if (grid[sq.b.y] === undefined || grid[sq.c.y] === undefined || grid[sq.d.y] === undefined) {
     return false;
   }
