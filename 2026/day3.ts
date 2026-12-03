@@ -40,21 +40,12 @@ function isSquare(start: Coord, dim: number, grid: string[]) {
   return false;
 }
 
-// checks, for a given dstart point and dimension, how many square rotations there are
-// e.g. [0,0] dim 4
+// worked examples
+// dim4
 // no rotation [0,0] [4,0] [4,4] [0,4]
 // r1          [0,0] [3,1] [2,4] [-1,3]
 // r2          [0,0] [2,2] [0,4] [-2,2]
 // r3          [0,0] [1,3] [-2,4] [-3,1]
-
-// e.g. dim 3
-// [0,0] [3,0] [3,3] [0,3]
-// [0,0] [2,1] [1,3] [-1,2]
-// [0,0] [1,2] [-1,3] [-2,1]
-
-// e.g. dim2
-// [0,0] [2,0] [2,2] [0,2]
-// [0,0] [1,1] [0,2] [-1,1]
 
 // dim5
 // [0,0] [5,0] [5,5] [0,5]
@@ -78,9 +69,6 @@ function generateRotations(start: Coord, dim: number): Square[] {
   return squares;
 }
 
-// console.log("roto test ", generateRotations({ x: 0, y: 0 }, 5));
-
-// assume start already has a tree
 function hasTrees(sq: Square, grid: string[]) {
   if (grid[sq.b.y] === undefined || grid[sq.c.y] === undefined || grid[sq.d.y] === undefined) {
     return false;
@@ -94,17 +82,6 @@ function hasTrees(sq: Square, grid: string[]) {
   }
   return false;
 }
-
-console.log(
-  "aaaaa",
-  hasTrees({ a: { x: 1, y: 0 }, b: { x: 4, y: 1 }, c: { x: 3, y: 4 }, d: { x: 0, y: 3 } }, [
-    ".#...",
-    "....#",
-    ".....",
-    "#....",
-    "...#.",
-  ]),
-);
 
 function solve2(map: string): number {
   const lines = map.split("\n");
@@ -126,6 +103,7 @@ function solve2(map: string): number {
   return countSquares;
 }
 
+// test cases
 function test(res: number, expect: number) {
   if (res !== expect) {
     console.log(`FAIL: expected ${expect}, received ${res}`);
@@ -134,7 +112,6 @@ function test(res: number, expect: number) {
   }
 }
 
-// test cases
 const tests1 = [
   {
     input: `#...#
@@ -294,10 +271,9 @@ const tests2 = [
   },
 ];
 
-// for (const t of tests1) {
-//   test(solve(t.input), t.expect);
-// }
-
+for (const t of tests1) {
+  test(solve(t.input), t.expect);
+}
 for (const t of tests2) {
   test(solve2(t.input), t.expect);
 }
