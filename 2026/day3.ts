@@ -52,7 +52,7 @@ function solve(map: string, part: 1 | 2): number {
 // [0,0] [1,4] [-3,5] [-4,1]
 
 // given a starting point and a side length, generate squares
-// only generates cardinal square if rotation
+// only generates cardinal square if rotation = false
 function generateSquares(start: Coord, dim: number, rotate?: boolean): Square[] {
   const squares = [];
   for (let index = 0; index < dim; index++) {
