@@ -12,32 +12,26 @@ type Square = {
   d: Coord;
 };
 
-function solve(map: string): number {
-  const row = map.split("\n");
+function solve(map: string, part: 1 | 2): number {
+  const rows = map.split("\n");
   let countSquares = 0;
-  for (let y = 0; y < row.length; y++) {
-    for (let x = 0; x < row[y]!.length; x++) {
-      if (row[y]![x] === "#") {
-        const minLen = Math.min(row.length - y, row[y]!.length - x);
+  for (let y = 0; y < rows.length; y++) {
+    for (let x = 0; x < rows[y]!.length; x++) {
+      if (rows[y]![x] === "#") {
+        const minLen =
+          part === 2
+            ? Math.min(rows.length, rows[y]!.length)
+            : Math.min(rows.length - y, rows[y]!.length - x);
         for (let len = 1; len < minLen; len++) {
-          if (isSquare({ x, y }, len, row)) countSquares += 1;
+          const squares = generateSquares({ x, y }, len, part === 2);
+          for (const square of squares) {
+            if (hasTrees(square, rows)) countSquares += 1;
+          }
         }
       }
     }
   }
   return countSquares;
-}
-
-// checks, for a given dimension, if the starting point forms a square in cardinal directions
-function isSquare(start: Coord, len: number, grid: string[]) {
-  if (
-    grid[start.y]![start.x + len] === "#" &&
-    grid[start.y + len]![start.x] === "#" &&
-    grid[start.y + len]![start.x + len] === "#"
-  ) {
-    return true;
-  }
-  return false;
 }
 
 // worked examples
@@ -83,26 +77,6 @@ function hasTrees(sq: Square, grid: string[]) {
     return true;
   }
   return false;
-}
-
-function solve2(map: string): number {
-  const lines = map.split("\n");
-  let countSquares = 0;
-  for (let y = 0; y < lines.length; y++) {
-    for (let x = 0; x < lines[y]!.length; x++) {
-      if (lines[y]![x] === "#") {
-        const minDim = Math.min(lines.length, lines[y]!.length);
-        for (let dim = 1; dim < minDim; dim++) {
-          const rotations = generateSquares({ x, y }, dim);
-          // console.log("rotos generates", rotations);
-          for (const rotation of rotations) {
-            if (hasTrees(rotation, lines)) countSquares += 1;
-          }
-        }
-      }
-    }
-  }
-  return countSquares;
 }
 
 // test cases
@@ -274,13 +248,13 @@ const tests2 = [
 ];
 
 for (const t of tests1) {
-  test(solve(t.input), t.expect);
+  test(solve(t.input, 1), t.expect);
 }
 for (const t of tests2) {
-  test(solve2(t.input), t.expect);
+  test(solve(t.input, 2), t.expect);
 }
 
 // main
 const file = fs.readFileSync("./inputs/day3.txt", "utf-8");
-console.log(solve(file));
-console.log(solve2(file));
+console.log(solve(file, 1));
+console.log(solve(file, 2));
