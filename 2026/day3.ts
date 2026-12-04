@@ -1,5 +1,5 @@
 import * as fs from "node:fs";
-import { day3tests1, day3tests2 } from "./inputs/day3.test.js";
+import { day3tests1, day3tests2 } from "./inputs/day3.test.ts";
 
 type Coord = {
   x: number;
